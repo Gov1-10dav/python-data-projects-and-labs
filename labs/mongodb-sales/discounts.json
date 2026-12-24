@@ -1,5 +1,0 @@
-[
-  { "_id": 1, "qty_from": 1, "qty_to": 2, "discount_percent": 0 },
-  { "_id": 2, "qty_from": 3, "qty_to": 4, "discount_percent": 5 },
-  { "_id": 3, "qty_from": 5, "qty_to": 999, "discount_percent": 10 }
-]

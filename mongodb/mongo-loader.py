@@ -1,10 +1,18 @@
 import os
 import json
 from pymongo import MongoClient
+from pathlib import Path
+
+_local_path = Path(__file__).with_name(".local.json")
+_local = json.loads(_local_path.read_text(encoding="utf-8")) if _local_path.is_file() else {}
 
 def main():
-    client = MongoClient(os.environ["MONGODB_URI"])
-    db = client[os.environ["MONGODB_DATABASE"]]
+    if os.environ.get("MONGODB_URI"):
+        client = MongoClient(os.environ["MONGODB_URI"])
+    else:
+        keys = ("host", "port", "username", "password", "authSource")
+        client = MongoClient(**{k: _local[k] for k in keys})
+    db = client[os.environ.get("MONGODB_DATABASE") or _local["MONGODB_DATABASE"]]
 
     print("\n=== Загрузка данных ===")
     data_file_path = input("Введите имя файла с данными: ").strip()
@@ -13,7 +21,7 @@ def main():
         print("❌ Ошибка: Файл данных не найден!")
         return
 
-  
+
     file_name = os.path.basename(data_file_path)
     collection_name = file_name.replace(".json", "")
 

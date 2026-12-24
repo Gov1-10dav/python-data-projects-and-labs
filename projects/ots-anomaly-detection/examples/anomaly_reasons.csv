@@ -1,0 +1,4 @@
+﻿SubjectID,researchdate,CategoryNameDelivery,Brand,count_rows,Weight,daily_ots,threshold,score,reason,global_p95,BrandID
+demo-00,2025-01-03,Paper,A,48,1,48,9.999999999999886,48,OTS > p99 группы и p95 выборки,8.0,
+demo-00,2025-01-03,Paper,B,42,1,42,9.699999999999903,42,OTS > p99 группы и p95 выборки,8.0,
+demo-01,2025-01-07,Ink,C,56,2,112,13.199999999999704,112,OTS > p99 группы и p95 выборки,8.0,

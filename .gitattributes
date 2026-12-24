@@ -1,3 +1,4 @@
 * text=auto eol=lf
 *.ipynb filter=notebook-safe
-polusem/requirements.txt working-tree-encoding=UTF-16
+*.png binary
+projects/ots-anomaly-detection/requirements.txt working-tree-encoding=UTF-16

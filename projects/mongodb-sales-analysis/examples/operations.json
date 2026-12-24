@@ -1,0 +1,6 @@
+[
+  {"_id": 1, "product_id": 101, "op_type": "ПРОДАЖА", "qty": 2},
+  {"_id": 2, "product_id": 102, "op_type": "ПРОДАЖА", "qty": 3},
+  {"_id": 3, "product_id": 101, "op_type": "ПРОДАЖА", "qty": 4},
+  {"_id": 4, "product_id": 103, "op_type": "ВОЗВРАТ", "qty": 1}
+]

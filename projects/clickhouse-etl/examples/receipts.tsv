@@ -1,0 +1,5 @@
+user_id	id	date_actual	title	sum	quantity	is_mm	check_id
+C1	S1	2025-01-01 09:00:00.125	Notebook	125,50	1	true	R1
+
+C2	S2	2025-01-01 09:10:00	Pencil	bad	2	false	R2
+C3	S3	2025-01-02 12:00:00	Paper	80	2,5	false	R3

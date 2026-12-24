@@ -37,3 +37,24 @@ data_train/
 extracted_cheese_data/
 output/
 
+# InnovaTransport source files and build configuration
+!/OOP/traffic-analysis/frontend/**/*.jsx
+!/OOP/traffic-analysis/scripts/*.mjs
+!/OOP/traffic-analysis/tests/*.mjs
+!/OOP/traffic-analysis/.dockerignore
+!/OOP/traffic-analysis/.env.example
+!/OOP/traffic-analysis/.github/workflows/checks.yml
+!/OOP/traffic-analysis/.gitignore
+!/OOP/traffic-analysis/Dockerfile
+!/OOP/traffic-analysis/docker-compose.yml
+!/OOP/traffic-analysis/docs/TO-BE-COMPANY.puml
+!/OOP/traffic-analysis/docs/TO-BE.puml
+!/OOP/traffic-analysis/docs/TO-BE.svg
+!/OOP/traffic-analysis/package-lock.json
+!/OOP/traffic-analysis/package.json
+!/OOP/traffic-analysis/pytest.ini
+!/OOP/traffic-analysis/requirements-dev.txt
+!/OOP/traffic-analysis/static/favicon.svg
+!/OOP/traffic-analysis/static/index.html
+/OOP/traffic-analysis/data/
+/OOP/traffic-analysis/static/assets/

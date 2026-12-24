@@ -2,7 +2,7 @@
 
 | Проект | Стек | Что можно проверить |
 |---|---|---|
-| [Удержание клиентов](projects/postgresql-customer-retention/) | PostgreSQL, CTE, LAG | Как перерыв в 90 и 91 день меняет когорту и GMV за 360 дней |
+| [Удержание клиентов](projects/postgresql-customer-retention/) | PostgreSQL, CTE, LAG | Почему 90 дней без заказов и 91 день дают разные когорты и как считается GMV за 360 дней |
 | [Загрузка чеков](projects/clickhouse-etl/) | Python, ClickHouse | Чтение TSV пакетами по 50 000 строк, пропуск пустых и подсчёт ошибок |
 | [Аномалии поисковой активности](projects/ots-anomaly-detection/) | pandas, Parquet, Matplotlib | Как два порога влияют на OTS и почему число групп отличается от числа пар «респондент — день» |
 | [Рейтинг продаж](projects/mongodb-sales-analysis/) | MongoDB, PyMongo | Проверка JSON, повторная загрузка по ID и соединение коллекций через `$lookup` |
@@ -14,6 +14,10 @@
 ## Как начать
 
 Откройте каталог проекта из таблицы. В нём есть README с примером и пошаговой проверкой. Для Python использовалась версия 3.12. Создайте отдельное окружение `python -m venv .venv`, активируйте его и установите зависимости выбранного проекта. Шаблоны `.env.example` служат справкой. Скрипты читают переменные окружения, файлы шаблонов не загружаются автоматически.
+
+## Автоматические проверки
+
+[GitHub Actions](https://github.com/Gov1-10dav/python-data-projects-and-labs/actions/workflows/tests.yml) запускает [тесты](.github/workflows/tests.yml) при каждом push и pull request. Для проверки GMV поднимается временный PostgreSQL. Загрузчик ClickHouse тестируется с подменой клиента, а MongoDB — с mongomock. Тесты не используют рабочие базы и личные данные.
 
 ## Учебные проекты
 

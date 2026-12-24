@@ -83,3 +83,4 @@ executed.ipynb
 !/projects/postgresql-customer-retention/expected.csv
 !/projects/postgresql-customer-retention/schema.sql
 !/projects/postgresql-customer-retention/seed.sql
+!/.github/workflows/tests.yml

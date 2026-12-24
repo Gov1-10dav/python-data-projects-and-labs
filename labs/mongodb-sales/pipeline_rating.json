@@ -1,0 +1,36 @@
+[
+  {
+    "$match": {
+      "op_type": "ПРОДАЖА"
+    }
+  },
+  {
+    "$group": {
+      "_id": "$product_id",
+      "sold_qty": { "$sum": "$qty" }
+    }
+  },
+  {
+    "$lookup": {
+      "from": "products",
+      "localField": "_id",
+      "foreignField": "_id",
+      "as": "product_info"
+    }
+  },
+  {
+    "$unwind": "$product_info"
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "Название товара": "$product_info.name",
+      "Продано штук": "$sold_qty"
+    }
+  },
+  {
+    "$sort": {
+      "Продано штук": -1
+    }
+  }
+]

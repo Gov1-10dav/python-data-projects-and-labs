@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Наличие - Панель управления</title>
+    {% load bootstrap5 %}
+    {% bootstrap_css %}
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Панель управления</h1>
+            <a href="{% url 'pharmacy_list' %}" class="btn btn-primary">На главную</a>
+        </div>
+        
+        <ul class="nav nav-tabs mb-4">
+            <li class="nav-item"><a class="nav-link text-secondary" href="{% url 'custom_admin' %}">Аптеки</a></li>
+            <li class="nav-item"><a class="nav-link text-secondary" href="{% url 'custom_admin_categories' %}">Категории</a></li>
+            <li class="nav-item"><a class="nav-link text-secondary" href="{% url 'custom_admin_medicines' %}">Лекарства</a></li>
+            <li class="nav-item"><a class="nav-link active" href="{% url 'custom_admin_availability' %}">Наличие</a></li>
+        </ul>
+
+        <div class="row">
+            <div class="col-md-4">
+                <h4 class="mb-3">Добавить наличие</h4>
+                <form method="post">
+                    {% csrf_token %}
+                    {% bootstrap_form form %}
+                    <button type="submit" class="btn btn-success w-100 mt-3">Добавить</button>
+                </form>
+            </div>
+            <div class="col-md-8">
+                <h4 class="mb-3">Наличие в аптеках</h4>
+                <ul class="list-group mb-4">
+                    {% for item in availabilities %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>{{ item.medicine.name }}</strong> — Аптека №{{ item.pharmacy.number }}<br>
+                            <small class="text-muted">Остаток: {{ item.package_count }} шт.</small>
+                        </div>
+                        <div>
+                            <a href="{% url 'edit_availability' item.id %}" class="btn btn-warning btn-sm me-2">Изменить</a>
+                            <a href="{% url 'delete_availability' item.id %}" class="btn btn-danger btn-sm">Удалить</a>
+                        </div>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item text-muted">Информации о наличии пока нет.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

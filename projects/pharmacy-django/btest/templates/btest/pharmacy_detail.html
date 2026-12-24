@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Аптека №{{ pharmacy.number }}</title>
+    {% load bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+</head>
+<body>
+    <div class="d-flex justify-content-end mb-3">
+    <a href="{% url 'custom_admin' %}" class="btn btn-outline-primary">Панель управления</a>
+</div>
+    <div class="container mt-5">
+        <a href="{% url 'pharmacy_list' %}" class="btn btn-primary mb-4">&larr; К списку аптек</a>
+        
+        <h1 class="mb-2">Аптека №{{ pharmacy.number }}</h1>
+        <h5 class="mb-4">{{ pharmacy.address }} (м. {{ pharmacy.metro_station }})</h5>
+        <hr>
+        
+        <h3 class="mt-4 mb-3">Наличие лекарств:</h3>
+        <div class="row">
+            {% for item in availabilities %}
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">{{ item.medicine.name }}</h5>
+                        <h6 class="card-subtitle mb-3 text-muted">{{ item.medicine.category.name }}</h6>
+                        <p class="card-text">
+                            <strong>Количество:</strong> {{ item.package_count }} шт.<br>
+                            <strong>Цена:</strong> {{ item.medicine.price }} руб.<br>
+                            <strong>Рецепт:</strong> {% if item.medicine.prescription_required %}Да{% else %}Нет{% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <p class="text-muted">В данной аптеке пока нет лекарств.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

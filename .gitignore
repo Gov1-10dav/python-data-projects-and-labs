@@ -1,0 +1,33 @@
+# Local configuration and environments
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Input data, local databases, logs and generated reports
+cache/
+data_train/
+extracted_cheese_data/
+output/
+*.sqlite*
+*.db
+*.csv
+*.tsv
+*.parquet
+*.log
+*.png
+*.pdf
+*.docx
+my_regular_places.html
+

@@ -1,0 +1,5 @@
+[
+  { "_id": 1, "name": "Смартфон Alpha", "purchase_price": 30000, "sale_price": 45000, "quantity": 50, "supplier_name": "TechCorp" },
+  { "_id": 2, "name": "Ноутбук Pro", "purchase_price": 60000, "sale_price": 85000, "quantity": 20, "supplier_name": "ComputersInc" },
+  { "_id": 3, "name": "Телевизор 4K", "purchase_price": 40000, "sale_price": 60000, "quantity": 15, "supplier_name": "VisionLtd" }
+]

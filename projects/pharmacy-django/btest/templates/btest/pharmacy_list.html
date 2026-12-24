@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список аптек</title>
+    {% load bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+</head>
+<body>
+    <div class="d-flex justify-content-end mt-3 me-3">
+    <a href="{% url 'custom_admin' %}" class="btn btn-outline-primary">Панель управления</a>
+</div>
+    <div class="container mt-5">
+        <div class="row">
+            {% for pharmacy in pharmacies %}
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-primary">Аптека №{{ pharmacy.number }}</h5>
+                        <p class="card-text text-muted mb-1">Метро: {{ pharmacy.metro_station }}</p>
+                        <p class="card-text mb-3">{{ pharmacy.address }}</p>
+                        <a href="{% url 'pharmacy_detail' pharmacy.id %}" class="btn btn-outline-primary w-100 stretched-link">Смотреть наличие</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
